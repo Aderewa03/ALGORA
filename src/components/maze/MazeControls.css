@@ -1,0 +1,143 @@
+/* ============================================
+   ALGORA — MazeControls Styles
+   ============================================ */
+
+.mc-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.25rem;
+  border-radius: 12px;
+  background: rgba(20, 23, 32, 0.66);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.mc-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #9ca3af;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.mc-label-row {
+  display: flex;
+  justify-content: space-between;
+}
+
+.mc-speed-tag {
+  font-family: var(--mono, 'JetBrains Mono', monospace);
+  color: #7c6ff7;
+}
+
+/* difficulty */
+.mc-difficulty {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.mc-diff-btn {
+  flex: 1;
+  padding: 0.625rem 0.75rem;
+  background: rgba(31, 35, 48, 0.6);
+  color: #9ca3af;
+  border: 1px solid #2a2d3a;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 0.85rem;
+  transition: all 0.15s ease;
+}
+
+.mc-diff-btn:hover:not(:disabled) {
+  border-color: #4a5568;
+}
+
+.mc-diff-btn.active {
+  background: #7c6ff7;
+  color: #fff;
+  border-color: #7c6ff7;
+}
+
+.mc-diff-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.mc-diff-size {
+  font-family: var(--mono, 'JetBrains Mono', monospace);
+  font-size: 0.68rem;
+  opacity: 0.7;
+  margin-top: 0.15rem;
+}
+
+/* actions */
+.mc-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.mc-btn {
+  flex: 1;
+  padding: 0.75rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: var(--heading, 'Space Grotesk', sans-serif);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.mc-btn:disabled {
+  cursor: not-allowed;
+}
+
+.mc-btn-secondary {
+  background: rgba(31, 35, 48, 0.6);
+  color: #e5e7eb;
+  border: 1px solid #2a2d3a;
+}
+
+.mc-btn-secondary:hover:not(:disabled) {
+  background: #2a2f3d;
+}
+
+.mc-btn-secondary:disabled {
+  opacity: 0.5;
+}
+
+.mc-btn-start {
+  background: #7c6ff7;
+  color: #fff;
+  border: 1px solid #7c6ff7;
+}
+
+.mc-btn-start:hover:not(:disabled) {
+  background: #6b5ce7;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(124, 111, 247, 0.3);
+}
+
+.mc-btn-start:disabled {
+  background: rgba(31, 35, 48, 0.6);
+  color: #6b7280;
+  border-color: #2a2d3a;
+}
+
+/* slider */
+.mc-slider {
+  width: 100%;
+  accent-color: #7c6ff7;
+  cursor: pointer;
+}
+
+.mc-slider-range {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.25rem;
+  font-family: var(--mono, 'JetBrains Mono', monospace);
+  font-size: 0.68rem;
+  color: #6b7280;
+}

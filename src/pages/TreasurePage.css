@@ -1,0 +1,104 @@
+/* ─── ALGORA Palette ─────────────────────────────────── */
+.tp-root {
+  --tp-bg:     #0f1117;
+  --tp-purple: #7c6ff7;
+  --tp-teal:   #2dd4bf;
+  --tp-amber:  #fbbf24;
+  --tp-card:   #1a1d29;
+  --tp-border: #2a2e3d;
+  --tp-muted:  #6b7280;
+  --tp-text:   #e5e7eb;
+
+  min-height: 100vh;
+  width: 100%;
+  background-color: var(--tp-bg);
+  color: var(--tp-text);
+  font-family: system-ui, -apple-system, sans-serif;
+  box-sizing: border-box;
+}
+
+.tp-root *, .tp-root *::before, .tp-root *::after {
+  box-sizing: border-box;
+}
+
+/* ─── Page header ────────────────────────────────────── */
+.tp-header {
+  width: 100%;
+  border-bottom: 1px solid var(--tp-border);
+}
+
+.tp-header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.tp-header-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.tp-header-icon {
+  font-size: 32px;
+}
+
+.tp-header-heading {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--tp-text);
+}
+
+.tp-header-subtitle {
+  margin: 2px 0 0 0;
+  font-size: 12px;
+  color: var(--tp-muted);
+}
+
+.tp-header-subtitle-greedy {
+  color: var(--tp-purple);
+  font-weight: 600;
+}
+
+.tp-header-subtitle-dp {
+  color: var(--tp-teal);
+  font-weight: 600;
+}
+
+/* ─── Intro / context strip ──────────────────────────── */
+.tp-intro-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 24px 0 24px;
+}
+
+.tp-intro {
+  border-radius: 12px;
+  border-left: 4px solid var(--tp-amber);
+  background-color: var(--tp-card);
+  padding: 14px 18px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--tp-muted);
+}
+
+.tp-intro-label {
+  color: var(--tp-amber);
+  font-weight: 700;
+}
+
+.tp-intro em {
+  color: var(--tp-text);
+  font-style: italic;
+}
+
+/* ─── Main game area ─────────────────────────────────── */
+.tp-main {
+  padding: 16px 0 40px 0;
+}

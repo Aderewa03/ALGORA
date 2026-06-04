@@ -1,0 +1,244 @@
+/* ============================================
+   ALGORA — MazeGame Styles
+   Converted from inline styles to match the
+   frosted-glass system used across the app.
+   ============================================ */
+
+.maze-game {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* shared frosted-glass surface */
+.maze-score,
+.maze-panel,
+.maze-predict,
+.maze-results {
+  background: rgba(20, 23, 32, 0.66);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+/* === Score badge === */
+.maze-score-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.maze-score {
+  border-radius: 12px;
+  padding: 0.75rem 2rem;
+  text-align: center;
+  min-width: 160px;
+}
+
+.maze-score-label {
+  font-family: var(--mono, 'JetBrains Mono', monospace);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: #6b7280;
+}
+
+.maze-score-value {
+  font-family: var(--mono, 'JetBrains Mono', monospace);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #fbbf24;
+}
+
+/* === BFS / DFS panels row === */
+.maze-panels {
+  display: flex;
+  justify-content: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.maze-panel {
+  border-radius: 12px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.maze-panel-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  align-self: flex-start;
+}
+
+.maze-panel-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.maze-panel-title h2 {
+  margin: 0;
+  font-family: var(--heading, 'Space Grotesk', sans-serif);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.maze-panel.bfs .maze-panel-dot { background: #2dd4bf; }
+.maze-panel.bfs .maze-panel-title h2 { color: #2dd4bf; }
+.maze-panel.dfs .maze-panel-dot { background: #7c6ff7; }
+.maze-panel.dfs .maze-panel-title h2 { color: #7c6ff7; }
+
+/* === Prediction panel === */
+.maze-predict {
+  border-radius: 12px;
+  padding: 1.25rem;
+}
+
+.maze-predict h3 {
+  margin: 0 0 0.25rem 0;
+  font-family: var(--heading, 'Space Grotesk', sans-serif);
+  font-size: 1rem;
+  font-weight: 600;
+  color: #f3f4f6;
+}
+
+.maze-predict-sub {
+  margin: 0 0 1rem 0;
+  font-size: 0.82rem;
+  color: #9ca3af;
+}
+
+.maze-predict-row {
+  margin-top: 0.75rem;
+}
+
+.maze-predict-question {
+  font-size: 0.82rem;
+  color: #9ca3af;
+  margin-bottom: 0.4rem;
+}
+
+.maze-predict-choices {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.maze-predict-btn {
+  flex: 1;
+  padding: 0.65rem;
+  background: rgba(31, 35, 48, 0.6);
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: var(--heading, 'Space Grotesk', sans-serif);
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.15s ease;
+}
+
+.maze-predict-btn.bfs { color: #2dd4bf; border: 1px solid #2dd4bf; }
+.maze-predict-btn.dfs { color: #7c6ff7; border: 1px solid #7c6ff7; }
+.maze-predict-btn.bfs.selected { background: #2dd4bf; color: #0f1117; }
+.maze-predict-btn.dfs.selected { background: #7c6ff7; color: #0f1117; }
+
+/* === Results banner === */
+.maze-results {
+  border-radius: 12px;
+  padding: 1.25rem;
+  text-align: center;
+}
+
+.maze-results h2 {
+  margin: 0 0 0.5rem 0;
+  font-family: var(--heading, 'Space Grotesk', sans-serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fbbf24;
+}
+
+.maze-results-diff {
+  margin: 0 0 1rem 0;
+  font-family: var(--mono, 'JetBrains Mono', monospace);
+  color: #9ca3af;
+  font-size: 0.8rem;
+}
+
+.maze-results-checks {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.maze-check-label {
+  font-family: var(--mono, 'JetBrains Mono', monospace);
+  font-size: 0.72rem;
+  color: #6b7280;
+}
+
+.maze-check-value {
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.maze-check-value.correct { color: #22c55e; }
+.maze-check-value.wrong { color: #ef4444; }
+
+.maze-results-points {
+  font-family: var(--mono, 'JetBrains Mono', monospace);
+  font-size: 2rem;
+  font-weight: 700;
+  color: #fbbf24;
+  margin-bottom: 1rem;
+}
+
+.maze-results-btn {
+  padding: 0.75rem 1.5rem;
+  background: #7c6ff7;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: var(--heading, 'Space Grotesk', sans-serif);
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.maze-results-btn:hover {
+  background: #6b5ce7;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(124, 111, 247, 0.3);
+}
+
+/* === Bottom row: controls + metrics === */
+.maze-bottom {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.maze-loading {
+  color: #9ca3af;
+  text-align: center;
+  padding: 2rem;
+}
+
+/* === Responsive === */
+@media (max-width: 768px) {
+  .maze-panels {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .maze-bottom {
+    grid-template-columns: 1fr;
+  }
+
+  .maze-results-checks {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+}

@@ -1,0 +1,16 @@
+.cmp-chart {
+  background: rgba(20, 23, 32, 0.66);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 12px;
+  padding: 1.25rem 1.25rem 0.75rem;
+}
+
+.cmp-chart-title {
+  font-family: var(--heading, 'Space Grotesk', sans-serif);
+  font-size: 1rem;
+  font-weight: 700;
+  color: #f3f4f6;
+  margin-bottom: 1rem;
+}

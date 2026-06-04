@@ -1,0 +1,107 @@
+.hiw {
+  background: rgba(20, 23, 32, 0.66);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 14px;
+  max-width: 680px;
+  margin: 0 auto 1.5rem;
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+
+.hiw-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1.25rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #e2e8f0;
+}
+
+.hiw-toggle-label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--heading, 'Space Grotesk', sans-serif);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.hiw-info {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  font-family: var(--mono, 'JetBrains Mono', monospace);
+  font-size: 0.7rem;
+  font-weight: 700;
+  font-style: italic;
+}
+
+.hiw-chevron {
+  font-size: 1.1rem;
+  color: #94a3b8;
+}
+
+.hiw-body {
+  padding: 0 1.25rem 1.25rem;
+  animation: hiwFade 0.25s ease;
+}
+
+@keyframes hiwFade {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hiw-algo {
+  font-size: 0.9rem;
+  color: #aab2c0;
+  line-height: 1.55;
+  margin-bottom: 0.6rem;
+}
+
+.hiw-algo-name {
+  font-family: var(--heading, 'Space Grotesk', sans-serif);
+  font-weight: 700;
+  color: #f3f4f6;
+}
+
+.hiw-meta {
+  margin-top: 0.9rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.hiw-meta p {
+  font-size: 0.88rem;
+  color: #aab2c0;
+  line-height: 1.5;
+}
+
+.hiw-meta-label {
+  display: inline-block;
+  min-width: 64px;
+  font-family: var(--mono, 'JetBrains Mono', monospace);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #6b7280;
+}
+
+/* per-game accent on the info badge + open-state border */
+.hiw--purple .hiw-info { background: rgba(124, 111, 247, 0.2); color: #7c6ff7; }
+.hiw--teal   .hiw-info { background: rgba(45, 212, 191, 0.2);  color: #2dd4bf; }
+.hiw--amber  .hiw-info { background: rgba(251, 191, 36, 0.2);  color: #fbbf24; }
+
+.hiw--open.hiw--purple { border-color: rgba(124, 111, 247, 0.4); }
+.hiw--open.hiw--teal   { border-color: rgba(45, 212, 191, 0.4); }
+.hiw--open.hiw--amber  { border-color: rgba(251, 191, 36, 0.4); }

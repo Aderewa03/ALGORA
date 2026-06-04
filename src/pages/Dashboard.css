@@ -1,0 +1,133 @@
+.dashboard {
+  position: relative;
+}
+
+.dashboard-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+/* ---------- hero header ---------- */
+.dashboard-header {
+  text-align: center;
+  padding: 1.5rem 0 0.5rem;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.dashboard-header h1 {
+  font-family: var(--heading, 'Space Grotesk', sans-serif);
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-weight: 700;
+  color: #f3f4f6;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  margin-bottom: 1rem;
+}
+
+.dashboard-header h1 .accent {
+  color: #7c6ff7;   /* the one purple word */
+}
+
+.dashboard-header p {
+  font-size: 1.05rem;
+  color: #aab2c0;
+  max-width: 500px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* ---------- cards grid ---------- */
+.game-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+/* ---------- frosted-glass card ---------- */
+.game-card {
+  position: relative;
+  background: rgba(20, 23, 32, 0.66);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 18px;
+  padding: 1.75rem 1.6rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.game-card:hover {
+  transform: translateY(-4px);
+}
+
+.card-purple:hover { border-color: rgba(124, 111, 247, 0.6); box-shadow: 0 14px 40px rgba(124, 111, 247, 0.18); }
+.card-teal:hover   { border-color: rgba(45, 212, 191, 0.6);  box-shadow: 0 14px 40px rgba(45, 212, 191, 0.18); }
+.card-amber:hover  { border-color: rgba(251, 191, 36, 0.6);  box-shadow: 0 14px 40px rgba(251, 191, 36, 0.18); }
+
+/* ---------- tag ---------- */
+.card-tag {
+  font-family: var(--mono, 'JetBrains Mono', monospace);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.card-purple .card-tag { color: #7c6ff7; }
+.card-teal   .card-tag { color: #2dd4bf; }
+.card-amber  .card-tag { color: #fbbf24; }
+
+/* ---------- title ---------- */
+.card-title {
+  font-family: var(--heading, 'Space Grotesk', sans-serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #f3f4f6;
+  margin: 0.6rem 0 0.7rem;
+  line-height: 1.25;
+}
+
+/* ---------- description ---------- */
+.card-desc {
+  font-size: 0.9rem;
+  color: #9aa3b2;
+  line-height: 1.6;
+  flex: 1;
+  margin-bottom: 1.4rem;
+}
+
+/* ---------- metric row ---------- */
+.card-metric {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--mono, 'JetBrains Mono', monospace);
+  font-size: 0.78rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+.metric-label { color: #6b7280; }
+.metric-value { color: #d3d9e3; font-weight: 700; }
+
+/* ---------- play button ---------- */
+.card-btn {
+  background: none;
+  border: none;
+  font-family: var(--heading, 'Space Grotesk', sans-serif);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  margin-top: 1rem;
+  text-align: left;
+  transition: opacity 0.2s;
+}
+.card-btn:hover { opacity: 0.75; }
+.card-purple .card-btn { color: #7c6ff7; }
+.card-teal   .card-btn { color: #2dd4bf; }
+.card-amber  .card-btn { color: #fbbf24; }

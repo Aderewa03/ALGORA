@@ -1,0 +1,71 @@
+.amb {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none; /* never blocks clicks on games/buttons */
+}
+
+/* ---- aurora glows ---- */
+.amb-aurora {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  will-change: transform;
+}
+.amb-aurora--purple {
+  width: 46vw; height: 46vw; top: -12vw; left: -10vw;
+  background: radial-gradient(circle, #7c6ff7 0%, transparent 70%);
+  opacity: 0.34;
+  animation: ambDriftA 26s ease-in-out infinite alternate;
+}
+.amb-aurora--teal {
+  width: 42vw; height: 42vw; bottom: -14vw; right: -8vw;
+  background: radial-gradient(circle, #2dd4bf 0%, transparent 70%);
+  opacity: 0.26;
+  animation: ambDriftB 32s ease-in-out infinite alternate;
+}
+.amb-aurora--amber {
+  width: 30vw; height: 30vw; top: 42%; left: 54%;
+  background: radial-gradient(circle, #fbbf24 0%, transparent 70%);
+  opacity: 0.13;
+  animation: ambDriftA 38s ease-in-out infinite alternate;
+}
+@keyframes ambDriftA {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(6vw, 4vw) scale(1.12); }
+}
+@keyframes ambDriftB {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(-5vw, -3vw) scale(1.1); }
+}
+
+/* ---- floating glyphs ---- */
+.amb-glyphs { position: absolute; inset: 0; }
+.amb-glyph {
+  position: absolute;
+  bottom: -8vh;
+  font-family: var(--mono, 'JetBrains Mono', monospace);
+  font-weight: 500;
+  opacity: 0;
+  user-select: none;
+  animation-name: ambFloatUp;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+.amb-glyph--purple { color: #7c6ff7; text-shadow: 0 0 12px rgba(124, 111, 247, 0.55); }
+.amb-glyph--teal   { color: #2dd4bf; text-shadow: 0 0 12px rgba(45, 212, 191, 0.55); }
+.amb-glyph--amber  { color: #fbbf24; text-shadow: 0 0 12px rgba(251, 191, 36, 0.45); }
+@keyframes ambFloatUp {
+  0%   { transform: translateY(0) rotate(0deg);     opacity: 0; }
+  12%  { opacity: 0.55; }
+  88%  { opacity: 0.32; }
+  100% { transform: translateY(-118vh) rotate(20deg); opacity: 0; }
+}
+
+/* ---- accessibility: honour reduced-motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  .amb-aurora, .amb-glyph { animation: none; }
+  .amb-glyph { opacity: 0.16; }
+}

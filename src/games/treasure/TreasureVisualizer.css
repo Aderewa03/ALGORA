@@ -1,0 +1,450 @@
+/* ─── ALGORA Palette (CSS custom properties) ─────────────── */
+.tv-root {
+  --tv-bg:     #0f1117;
+  --tv-purple: #7c6ff7;
+  --tv-teal:   #2dd4bf;
+  --tv-amber:  #fbbf24;
+  --tv-card:   #1a1d29;
+  --tv-border: #2a2e3d;
+  --tv-muted:  #6b7280;
+  --tv-text:   #e5e7eb;
+
+  width: 100%;
+  background-color: var(--tv-bg);
+  border-radius: 16px;
+  padding: 24px;
+  color: var(--tv-text);
+  font-family: system-ui, -apple-system, sans-serif;
+  box-sizing: border-box;
+}
+
+.tv-root *, .tv-root *::before, .tv-root *::after {
+  box-sizing: border-box;
+}
+
+/* ─── Top Info Bar ─────────────────────────────────────── */
+.tv-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.tv-topbar-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tv-topbar-icon {
+  font-size: 28px;
+}
+
+.tv-topbar-heading {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--tv-text);
+}
+
+.tv-topbar-subtitle {
+  margin: 0;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--tv-muted);
+}
+
+.tv-capacity-badge {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 2px solid var(--tv-amber);
+  background-color: rgba(251, 191, 36, 0.08);
+  text-align: center;
+}
+
+.tv-capacity-label {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--tv-muted);
+}
+
+.tv-capacity-value {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--tv-amber);
+}
+
+/* ─── Side-by-side panels ─────────────────────────────── */
+.tv-panels {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  align-items: stretch;
+}
+
+@media (max-width: 1024px) {
+  .tv-panels {
+    flex-direction: column;
+  }
+}
+
+/* ─── Algorithm Panel ─────────────────────────────────── */
+.tv-panel {
+  flex: 1;
+  min-width: 0; /* prevents flex children from overflowing */
+  border-radius: 16px;
+  border: 2px solid;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background-color: rgba(26, 29, 41, 0.6);
+}
+
+.tv-panel--greedy {
+  border-color: var(--tv-purple);
+  box-shadow: 0 0 30px rgba(124, 111, 247, 0.13);
+}
+
+.tv-panel--dp {
+  border-color: var(--tv-teal);
+  box-shadow: 0 0 30px rgba(45, 212, 191, 0.13);
+}
+
+.tv-panel-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--tv-border);
+  padding-bottom: 12px;
+}
+
+.tv-panel-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.tv-panel--greedy .tv-panel-title { color: var(--tv-purple); }
+.tv-panel--dp .tv-panel-title { color: var(--tv-teal); }
+
+.tv-panel-subtitle {
+  margin: 0;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--tv-muted);
+}
+
+.tv-panel-score {
+  text-align: right;
+}
+
+.tv-panel-score-value {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--tv-amber);
+  line-height: 1;
+}
+
+.tv-panel-score-label {
+  font-size: 9px;
+  text-transform: uppercase;
+  color: var(--tv-muted);
+}
+
+/* ─── Section Labels ──────────────────────────────────── */
+.tv-section-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--tv-muted);
+  margin-bottom: 8px;
+}
+
+/* ─── Treasure Grid ───────────────────────────────────── */
+.tv-treasure-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ─── Treasure Card ───────────────────────────────────── */
+.tv-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  min-height: 110px;
+  border-radius: 12px;
+  border: 2px solid var(--tv-border);
+  background-color: var(--tv-card);
+  padding: 10px 6px;
+  transition: all 0.3s ease;
+}
+
+.tv-card--considering {
+  border-color: var(--tv-amber);
+  box-shadow: 0 0 20px rgba(251, 191, 36, 0.4);
+  transform: scale(1.08);
+}
+
+.tv-card--taken-greedy {
+  border-color: var(--tv-purple);
+  background-color: rgba(124, 111, 247, 0.12);
+  box-shadow: 0 0 15px rgba(124, 111, 247, 0.5);
+}
+
+.tv-card--taken-dp {
+  border-color: var(--tv-teal);
+  background-color: rgba(45, 212, 191, 0.12);
+  box-shadow: 0 0 15px rgba(45, 212, 191, 0.5);
+}
+
+.tv-card--skipped {
+  opacity: 0.35;
+  filter: grayscale(0.7);
+}
+
+.tv-card-emoji {
+  font-size: 28px;
+  margin-bottom: 4px;
+  line-height: 1;
+}
+
+.tv-card-name {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--tv-text);
+  margin-bottom: 4px;
+  text-align: center;
+}
+
+.tv-card-stats {
+  display: flex;
+  gap: 4px;
+}
+
+.tv-card-stat {
+  font-size: 9px;
+  font-weight: 700;
+  padding: 2px 5px;
+  border-radius: 4px;
+}
+
+.tv-card-stat--weight {
+  background-color: rgba(107, 114, 128, 0.2);
+  color: var(--tv-muted);
+}
+
+.tv-card-stat--value {
+  background-color: rgba(251, 191, 36, 0.13);
+  color: var(--tv-amber);
+}
+
+.tv-card-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--tv-bg);
+}
+
+.tv-card-badge--check-greedy { background-color: var(--tv-purple); }
+.tv-card-badge--check-dp { background-color: var(--tv-teal); }
+.tv-card-badge--skip { background-color: var(--tv-muted); }
+
+/* ─── Backpack ────────────────────────────────────────── */
+.tv-backpack {
+  border-radius: 12px;
+  border: 2px solid var(--tv-border);
+  background-color: var(--tv-card);
+  padding: 14px;
+}
+
+.tv-backpack-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.tv-backpack-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tv-backpack-icon {
+  font-size: 20px;
+}
+
+.tv-backpack-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--tv-muted);
+}
+
+.tv-backpack-gold {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--tv-amber);
+}
+
+.tv-backpack-bar-wrap {
+  margin-bottom: 12px;
+}
+
+.tv-backpack-bar-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--tv-muted);
+  margin-bottom: 4px;
+}
+
+.tv-backpack-bar-track {
+  height: 8px;
+  border-radius: 999px;
+  background-color: var(--tv-border);
+  overflow: hidden;
+}
+
+.tv-backpack-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.5s ease-out;
+}
+
+.tv-backpack-bar-fill--greedy {
+  background-color: var(--tv-purple);
+  box-shadow: 0 0 10px var(--tv-purple);
+}
+
+.tv-backpack-bar-fill--dp {
+  background-color: var(--tv-teal);
+  box-shadow: 0 0 10px var(--tv-teal);
+}
+
+.tv-backpack-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 32px;
+  align-items: center;
+}
+
+.tv-backpack-item-emoji {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.tv-backpack-empty {
+  font-size: 10px;
+  font-style: italic;
+  color: var(--tv-muted);
+}
+
+/* ─── DP Table ────────────────────────────────────────── */
+.tv-dp-table-wrap {
+  border-radius: 12px;
+  border: 2px solid var(--tv-border);
+  background-color: var(--tv-card);
+  padding: 12px;
+}
+
+.tv-dp-table-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.tv-dp-table-title {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--tv-muted);
+}
+
+.tv-dp-table-hint {
+  font-size: 9px;
+  color: var(--tv-muted);
+  margin-bottom: 8px;
+  font-style: italic;
+}
+
+.tv-dp-table-scroll {
+  overflow: auto;
+  max-height: 220px;
+}
+
+.tv-dp-table {
+  border-collapse: collapse;
+  font-family: ui-monospace, monospace;
+}
+
+.tv-dp-cell {
+  min-width: 22px;
+  height: 22px;
+  padding: 0 2px;
+  border: 1px solid var(--tv-border);
+  text-align: center;
+  font-size: 9px;
+  font-weight: 700;
+  background-color: var(--tv-bg);
+  color: var(--tv-muted);
+  transition: all 0.2s ease;
+}
+
+.tv-dp-cell--filled {
+  background-color: rgba(45, 212, 191, 0.08);
+  color: var(--tv-teal);
+  border-color: rgba(45, 212, 191, 0.27);
+}
+
+.tv-dp-cell--current {
+  background-color: var(--tv-amber);
+  color: var(--tv-bg);
+  border-color: var(--tv-amber);
+  box-shadow: 0 0 12px var(--tv-amber);
+}
+
+.tv-dp-cell--backtrack {
+  background-color: var(--tv-purple);
+  color: var(--tv-bg);
+  border-color: var(--tv-purple);
+  box-shadow: 0 0 12px var(--tv-purple);
+}
+
+/* ─── Status Message ──────────────────────────────────── */
+.tv-status {
+  border-radius: 8px;
+  background-color: var(--tv-bg);
+  padding: 10px 14px;
+  font-size: 12px;
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  border-left: 3px solid;
+}
+
+.tv-status--greedy { border-left-color: var(--tv-purple); }
+.tv-status--dp { border-left-color: var(--tv-teal); }
