@@ -14,7 +14,7 @@ function Navbar() {
   return (
     <nav className="navbar">
       <div className="navbar-brand">
-        <span className="brand-icon">🧠</span>
+        <span className="brand-icon"></span>
         <span className="brand-text">ALGORA</span>
       </div>
       <ul className="navbar-links">
