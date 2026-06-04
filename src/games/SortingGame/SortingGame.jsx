@@ -5,7 +5,7 @@
 
 import { useState, useRef, useCallback, useEffect } from 'react'
 import SortingVisualizer from './SortingVisualizer'
-import { bubbleSort, quickSort } from '../../algorithms/sorting'
+import { bubbleSort, quickSort } from '../../algorithms/Sorting'
 import { generateAnimals, cloneAnimals } from '../../utils/generateAnimals'
 import './SortingGame.css'
 import ComparisonChart from '../../components/ComparisonChart'

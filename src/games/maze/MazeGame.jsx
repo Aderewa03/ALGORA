@@ -2,7 +2,7 @@
 // The game controller for the Maze Challenge.
 
 import { useState, useEffect, useCallback } from 'react';
-import { generateMaze } from '../../utils/mazeGenerator';
+import { generateMaze } from '../../utils/MazeGenerator';
 import { solveBFS } from '../../algorithms/BFS';
 import { solveDFS } from '../../algorithms/DFS';
 import MazeCanvas from '../../components/maze/MazeCanvas';
