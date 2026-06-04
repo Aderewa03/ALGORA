@@ -1,4 +1,4 @@
-import SortingGame from '../games/Sorting Game/SortingGame'
+import SortingGame from '../games/SortingGame/SortingGame'
 import AmbientBackground from '../components/AmbientBackground'
 import './GamePage.css'
 import HowItWorks from '../components/HowItWorks'
